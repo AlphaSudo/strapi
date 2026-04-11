@@ -13,10 +13,11 @@
     "openApiPath": "/api/docs",
     "appImage": "node:20-alpine",
     "compose": {
-      "upCommand": "docker compose -f docker-compose.zerodast.yml up -d",
+      "upCommand": "docker compose -f docker-compose.zerodast.yml up -d --build",
       "downCommand": "docker compose -f docker-compose.zerodast.yml down -v --remove-orphans",
       "networkName": "strapi_default",
-      "appHost": "strapi"
+      "appHost": "strapi",
+      "seedCommand": "bash zerodast/seed.sh http://localhost:1337"
     }
   },
   "auth": {

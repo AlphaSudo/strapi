@@ -1,0 +1,11 @@
+FROM node:20-alpine
+
+RUN apk add --no-cache python3 make g++
+
+WORKDIR /app
+
+RUN npx create-strapi-app@latest . --quickstart --no-run --dbclient=sqlite
+
+EXPOSE 1337
+
+CMD ["npm", "run", "develop"]

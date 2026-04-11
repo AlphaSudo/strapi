@@ -1,16 +1,11 @@
 services:
   strapi:
-    image: strapi/strapi:latest
-    depends_on:
-      postgres:
-        condition: service_healthy
+    build:
+      context: .
+      dockerfile: Dockerfile.zerodast
     environment:
-      DATABASE_CLIENT: postgres
-      DATABASE_HOST: postgres
-      DATABASE_PORT: 5432
-      DATABASE_NAME: strapi
-      DATABASE_USERNAME: strapi
-      DATABASE_PASSWORD: strapi
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: .tmp/data.db
       JWT_SECRET: zerodast-ci-jwt-secret
       ADMIN_JWT_SECRET: zerodast-ci-admin-jwt-secret
       APP_KEYS: zerodast-key-1,zerodast-key-2,zerodast-key-3,zerodast-key-4
@@ -18,14 +13,3 @@ services:
       TRANSFER_TOKEN_SALT: zerodast-transfer-salt
     ports:
       - "1337:1337"
-  postgres:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_DB: strapi
-      POSTGRES_USER: strapi
-      POSTGRES_PASSWORD: strapi
-    healthcheck:
-      test: "pg_isready -U strapi -d strapi"
-      interval: 5s
-      retries: 10
-      timeout: 2s
