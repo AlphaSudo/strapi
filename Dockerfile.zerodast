@@ -6,9 +6,15 @@ WORKDIR /app
 
 ENV CI=true
 ENV STRAPI_DISABLE_TELEMETRY=true
+ENV HOST=0.0.0.0
+ENV NODE_ENV=development
 
 RUN npx create-strapi-app@latest . --quickstart --no-run --dbclient=sqlite --skip-cloud
 
+RUN NODE_ENV=production npm run build
+
+ENV NODE_ENV=production
+
 EXPOSE 1337
 
-CMD ["npm", "run", "develop"]
+CMD ["npm", "run", "start"]
