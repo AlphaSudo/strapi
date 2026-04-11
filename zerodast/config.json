@@ -38,11 +38,11 @@
       "password": "Admin123!"
     },
     "protectedRoute": {
-      "path": "/api/users/me",
+      "path": "/admin/users/me",
       "expectedStatus": 200
     },
     "adminRoute": {
-      "path": "/api/users/me",
+      "path": "/admin/users/me",
       "expectedStatus": 200
     }
   },
@@ -75,10 +75,10 @@
       }
     },
     "requestSeeds": [
-      "/api/users/me",
+      "/admin/users/me",
       "/_health",
-      "/api/content-types",
-      "/admin/users/me"
+      "/admin/content-types",
+      "/admin/information"
     ]
   },
   "reporting": {
