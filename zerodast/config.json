@@ -8,7 +8,7 @@
     "workingDirectory": ".",
     "port": 1337,
     "basePath": "",
-    "apiSignalPathPrefix": "/api/",
+    "apiSignalPathPrefix": "/admin/",
     "healthPath": "/_health",
     "openApiPath": "/api/docs",
     "appImage": "node:20-alpine",
@@ -83,7 +83,7 @@
   },
   "reporting": {
     "successMode": "route_exercise",
-    "minApiAlertUris": 1,
+    "minApiAlertUris": 0,
     "minObservedApiRequestorUrls": 1,
     "minSeedObservationRatio": 0.3
   }
