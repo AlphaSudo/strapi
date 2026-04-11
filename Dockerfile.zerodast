@@ -4,7 +4,10 @@ RUN apk add --no-cache python3 make g++
 
 WORKDIR /app
 
-RUN npx create-strapi-app@latest . --quickstart --no-run --dbclient=sqlite
+ENV CI=true
+ENV STRAPI_DISABLE_TELEMETRY=true
+
+RUN npx create-strapi-app@latest . --quickstart --no-run --dbclient=sqlite --skip-cloud
 
 EXPOSE 1337
 
