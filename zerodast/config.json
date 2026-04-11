@@ -22,11 +22,11 @@
   },
   "auth": {
     "adapter": "json-token-login",
-    "loginPath": "/api/auth/local",
+    "loginPath": "/admin/login",
     "contentType": "application/json",
-    "emailField": "identifier",
+    "emailField": "email",
     "passwordField": "password",
-    "responseTokenField": "jwt",
+    "responseTokenField": "data.token",
     "headerName": "Authorization",
     "headerPrefix": "Bearer ",
     "user": {

@@ -32,14 +32,13 @@ else
   echo "Continuing -- admin may already be registered"
 fi
 
-echo "Testing API auth login..."
-LOGIN_RESPONSE=$(curl -sS "${BASE_URL}/api/auth/local" \
+echo "Testing admin login..."
+LOGIN_RESPONSE=$(curl -sS "${BASE_URL}/admin/login" \
   -H "Content-Type: application/json" \
-  -d "{\"identifier\":\"${ADMIN_EMAIL}\",\"password\":\"${ADMIN_PASSWORD}\"}" 2>&1) || true
+  -d "{\"email\":\"${ADMIN_EMAIL}\",\"password\":\"${ADMIN_PASSWORD}\"}" 2>&1) || true
 
-if echo "$LOGIN_RESPONSE" | grep -q "jwt"; then
-  echo "API auth verified -- JWT obtained"
+if echo "$LOGIN_RESPONSE" | grep -q "token"; then
+  echo "Admin login verified -- JWT obtained"
 else
-  echo "WARNING: API login response: $(echo "$LOGIN_RESPONSE" | head -c 200)"
-  echo "Strapi Users & Permissions plugin user may need separate creation"
+  echo "WARNING: admin login response: $(echo "$LOGIN_RESPONSE" | head -c 200)"
 fi
